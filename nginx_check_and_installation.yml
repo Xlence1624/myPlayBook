@@ -1,31 +1,8 @@
 ---
-- name: Create user Dominion and check if NGINX is installed
-  hosts: all
+- name: Check and Install NGINX
+  hosts: rhel_servers
   become: true
-
-  tasks:
-    - name: Create user Dominion
-      ansible.builtin.user:
-        name: Dominion
-        shell: /bin/bash
-        create_home: true
-        state: present
-
-  
-  
- 
-    - name: Check user
-      ansible.builtin.command: id Dominion
-      register: user_info
-
-    - name: Display user info
-      ansible.builtin.debug:
-        var: user_info.stdout
-
-
-
-
- 
+  tasks: 
     - name: Gather package facts
       ansible.builtin.package_facts:
         manager: auto

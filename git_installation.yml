@@ -1,0 +1,10 @@
+---
+- name: Install Git on managed nodes
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install Git
+      ansible.builtin.dnf:
+        name: git
+        state: present
