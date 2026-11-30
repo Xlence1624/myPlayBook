@@ -22,12 +22,10 @@
       ansible.builtin.debug:
         var: user_info.stdout
 
----
-- name: Check if nginx is installed
-  hosts: all
-  become: yes
 
-  tasks:
+
+
+ 
     - name: Gather package facts
       ansible.builtin.package_facts:
         manager: auto
