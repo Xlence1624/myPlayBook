@@ -1,0 +1,23 @@
+---
+- name: Install Node.js
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Enable Node.js module
+      ansible.builtin.command: dnf module enable nodejs -y
+      changed_when: false
+
+    - name: Install Node.js
+      ansible.builtin.dnf:
+        name: nodejs
+        state: present
+
+    - name: Verify Node.js installation
+      ansible.builtin.command: node --version
+      register: node_version
+      changed_when: false
+
+    - name: Display Node.js version
+      ansible.builtin.debug:
+        var: node_version.stdout
