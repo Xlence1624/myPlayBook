@@ -1,0 +1,49 @@
+---
+- name: Deploy React Application
+  hosts: all
+  become: true
+
+  vars:
+    repo_url: "https://github.com/Xlence1624/Eyil-s_Pen.git"
+    app_dir: "/opt/react-app"
+    nginx_root: "/usr/share/nginx/html"
+
+  tasks:
+    - name: Clone repository
+      ansible.builtin.git:
+        repo: "{{ repo_url }}"
+        dest: "{{ app_dir }}"
+        version: main
+        force: true
+
+    - name: Install npm dependencies
+      ansible.builtin.command:
+        cmd: npm install
+        chdir: "{{ app_dir }}"
+
+    - name: Build React application
+      ansible.builtin.command:
+        cmd: npm run build
+        chdir: "{{ app_dir }}"
+
+    - name: Remove old website files
+      ansible.builtin.file:
+        path: "{{ nginx_root }}"
+        state: absent
+
+    - name: Create nginx web root
+      ansible.builtin.file:
+        path: "{{ nginx_root }}"
+        state: directory
+        mode: '0755'
+
+    - name: Copy React build files
+      ansible.builtin.copy:
+        src: "{{ app_dir }}/build/"
+        dest: "{{ nginx_root }}/"
+        remote_src: true
+
+    - name: Restart NGINX
+      ansible.builtin.service:
+        name: nginx
+        state: restarted
