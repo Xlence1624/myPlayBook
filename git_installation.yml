@@ -1,5 +1,5 @@
 ---
-- name: Install Git on managed nodes
+- name: Install and verify Git
   hosts: all
   become: true
 
@@ -8,3 +8,12 @@
       ansible.builtin.dnf:
         name: git
         state: present
+
+    - name: Check Git version
+      ansible.builtin.command: git --version
+      register: git_version
+      changed_when: false
+
+    - name: Display Git version
+      ansible.builtin.debug:
+        var: git_version.stdout
