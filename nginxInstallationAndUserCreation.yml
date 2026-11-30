@@ -1,0 +1,43 @@
+---
+- name: Create user fhin
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Create user fhin
+      ansible.builtin.user:
+        name: Dominion
+        shell: /bin/bash
+        create_home: true
+        state: present
+
+  
+  
+ 
+    - name: Check user
+      ansible.builtin.command: id fhin
+      register: user_info
+
+    - name: Display user info
+      ansible.builtin.debug:
+        var: user_info.stdout
+
+---
+- name: Check if nginx is installed
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Gather package facts
+      ansible.builtin.package_facts:
+        manager: auto
+
+    - name: Display nginx status
+      ansible.builtin.debug:
+        msg: "NGINX is installed"
+      when: "'nginx' in ansible_facts.packages"
+
+    - name: Display nginx not installed
+      ansible.builtin.debug:
+        msg: "NGINX is NOT installed"
+      when: "'nginx' not in ansible_facts.packages"        
