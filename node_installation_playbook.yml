@@ -4,10 +4,6 @@
   become: true
 
   tasks:
-    - name: Enable Node.js module
-      ansible.builtin.command: dnf module enable nodejs -y
-      changed_when: false
-
     - name: Install Node.js
       ansible.builtin.dnf:
         name: nodejs
@@ -18,6 +14,6 @@
       register: node_version
       changed_when: false
 
-    - name: Display Node.js version
+    - name: Show Node.js version
       ansible.builtin.debug:
         var: node_version.stdout
