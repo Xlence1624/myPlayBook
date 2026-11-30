@@ -38,4 +38,9 @@
     - name: Display nginx not installed
       ansible.builtin.debug:
         msg: "NGINX is NOT installed"
-      when: "'nginx' not in ansible_facts.packages"        
+      when: "'nginx' not in ansible_facts.packages" 
+
+    - name: Install NGINX
+      ansible.builtin.package:
+        name: nginx
+        state: present         
