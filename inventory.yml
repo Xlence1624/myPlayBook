@@ -5,17 +5,18 @@ all:
     
 
         vm1:
-          ansible_host: 192.168.9.81
+          ansible_host: 192.168.9.34
           ansible_user: root
 
         vm2:
-          ansible_host: 192.168.9.235
+          ansible_host: 192.168.9.43
           ansible_user: root
 
         vm3:
-          ansible_host: 192.168.9.196
+          ansible_host: 192.168.9.182
           ansible_user: root
 
         vm4:
           ansible_host: 192.168.9.100
           ansible_user: root
+         
