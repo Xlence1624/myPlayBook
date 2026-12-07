@@ -16,7 +16,5 @@ all:
           ansible_host: 192.168.9.195
           ansible_user: root
 
-        vm4:
-          ansible_host: 192.168.9.107
-          ansible_user: root
+       
          
