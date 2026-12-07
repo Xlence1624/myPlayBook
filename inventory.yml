@@ -12,9 +12,7 @@ all:
           ansible_host: 192.168.9.46
           ansible_user: root
 
-        vm3:
-          ansible_host: 192.168.9.195
-          ansible_user: root
+     
 
        
          
