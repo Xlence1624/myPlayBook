@@ -19,12 +19,13 @@
     - name: Install npm dependencies
       ansible.builtin.command:
         cmd: npm install
-        chdir: "{{ app_dir }}"
+        chdir: "{{ app_dir }}/page for deployment"
 
     - name: Build React application
       ansible.builtin.command:
         cmd: npm run build
-        chdir: "{{ app_dir }}"
+      args:  
+        chdir: "{{ app_dir }}/page for deployment"
 
     - name: Remove old website files
       ansible.builtin.file:
@@ -39,7 +40,7 @@
 
     - name: Copy React build files
       ansible.builtin.copy:
-        src: "{{ app_dir }}/build/"
+        src: "{{ app_dir }}/page for deployment/dist/"
         dest: "{{ nginx_root }}/"
         remote_src: true
 
