@@ -1,0 +1,7 @@
+---
+- name: Ping target hosts
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Test connection and Python availability
+      ansible.builtin.ping:
