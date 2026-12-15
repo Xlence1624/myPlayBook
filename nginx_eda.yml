@@ -1,0 +1,23 @@
+---
+- name: Monitor NGINX and recover automatically
+  hosts: all
+
+  sources:
+    - community.eda.url_check:
+        urls:
+          - http://YOUR-SERVER-ADDRESS
+        delay: 10
+
+  rules:
+    - name: Recover NGINX when website is down
+      condition: event.url_check.status == "down"
+
+      throttle:
+        once_within: 5 minutes
+        group_by_attributes:
+          - event.url_check.url
+
+      action:
+        run_job_template:
+          name: "Recover NGINX"
+          organization: "Default"
