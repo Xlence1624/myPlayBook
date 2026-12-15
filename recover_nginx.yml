@@ -1,0 +1,31 @@
+---
+- name: Automatically recover NGINX
+  hosts: all
+  gather_facts: false
+  become: true
+
+  tasks:
+
+    - name: Ensure NGINX is installed
+      ansible.builtin.dnf:
+        name: nginx
+        state: present
+
+    - name: Ensure NGINX is running
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Verify NGINX is responding
+      ansible.builtin.uri:
+        url: http://127.0.0.1
+        status_code: 200
+      register: nginx_check
+      retries: 5
+      delay: 3
+      until: nginx_check.status == 200
+
+    - name: Display recovery result
+      ansible.builtin.debug:
+        msg: "NGINX successfully recovered"
