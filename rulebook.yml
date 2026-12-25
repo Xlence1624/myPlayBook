@@ -1,0 +1,17 @@
+---
+- name: Monitor Nginx service
+  hosts: all
+
+  sources:
+    - ansible.eda.webhook:
+        host: 0.0.0.0
+        port: 5000
+
+  rules:
+    - name: Restart Nginx when stopped
+      condition: event.service == "nginx" and event.status == "stopped"
+
+      action:
+        run_job_template:
+          name: Restart-Nginx
+          organization: Default
