@@ -5,13 +5,11 @@ all:
     
 
         vm1:
-          ansible_host: 192.168.9.34
+          ansible_host: npzqr-102-89-33-89.run.pinggy-free.link:46753
+
           ansible_user: root
 
-        vm2:
-          ansible_host: 192.168.9.46
-          ansible_user: root
-
+      
      
 
        
