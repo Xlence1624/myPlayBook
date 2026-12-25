@@ -1,6 +1,6 @@
 ---
 - name: Recover Nginx service
-  hosts: nginx_servers
+  hosts: all
   become: true
 
   tasks:
