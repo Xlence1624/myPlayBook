@@ -1,0 +1,11 @@
+---
+- name: Recover Nginx service
+  hosts: nginx_servers
+  become: true
+
+  tasks:
+    - name: Ensure Nginx is running
+      ansible.builtin.systemd_service:
+        name: nginx
+        state: started
+        enabled: true
